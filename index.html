@@ -593,6 +593,32 @@ fetch('https://formsubmit.co/ajax/'+encodeURIComponent(TO),{method:'POST',header
 if(d&&(d.success==='true'||d.success===true)){try{localStorage.setItem('bt_rate_last',String(Date.now()))}catch(e){}}else{throw new Error('f')}}).catch(function(){if(ms)ms.textContent='الإرسال مجربش، جرب تاني';});};
 })();
 </script>
+<style id="mx-css">.mx-bar{position:fixed;top:0;left:0;right:0;height:3px;z-index:2147483000;background:linear-gradient(90deg,#6c8cff,#22d3b6);transform:scaleX(0);transform-origin:100% 50%;pointer-events:none;will-change:transform}
+.mx-sp{position:relative}
+.mx-sp::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(108,140,255,.16),transparent 65%)}
+@media (hover:hover){.mx-sp:hover::after{opacity:1}}
+.mx-rh{position:relative;overflow:hidden}
+.mx-rp{position:absolute;border-radius:50%;background:rgba(255,255,255,.28);transform:scale(0);opacity:1;pointer-events:none;animation:mxrp .6s ease-out forwards}
+@keyframes mxrp{to{transform:scale(1);opacity:0}}
+@media (hover:none){.mx-sp:active{transform:scale(.985)!important;transition:transform .12s}}
+@media (prefers-reduced-motion:reduce){.mx-bar,.mx-sp::after,.mx-rp{display:none}}
+.js section>h2{position:relative}
+.js section>h2::after{content:"";display:block;height:3px;width:46px;margin:10px 0 0;border-radius:3px;background:linear-gradient(90deg,var(--a),var(--b));transform:scaleX(0);transform-origin:100% 50%;transition:transform .8s .25s cubic-bezier(.2,.7,.2,1)}
+.js section>h2.in::after{transform:none}
+@media (prefers-reduced-motion:reduce){.js section>h2::after{transform:none;transition:none}}
+</style>
+<script id="mx-js">(function(){
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+var d=document,de=d.documentElement,bar=d.createElement('div');bar.className='mx-bar';bar.setAttribute('aria-hidden','true');d.body.appendChild(bar);
+var tk=0;function pr(){tk=0;var h=de.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?Math.min(1,Math.max(0,scrollY/h)):0)+')';}
+addEventListener('scroll',function(){if(!tk)tk=requestAnimationFrame(pr)},{passive:true});addEventListener('resize',pr);pr();
+var CS=window.__mxCards||'.card',BT=window.__mxBtn||'.btn,.lnk';
+d.querySelectorAll(CS).forEach(function(c){c.classList.add('mx-sp')});
+var pt=0,px=0,py=0,pc=null;
+d.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var c=e.target.closest&&e.target.closest(CS);if(!c)return;pc=c;px=e.clientX;py=e.clientY;if(!pt)pt=requestAnimationFrame(function(){pt=0;var r=pc.getBoundingClientRect();pc.style.setProperty('--mx',(px-r.left)+'px');pc.style.setProperty('--my',(py-r.top)+'px');});},{passive:true});
+d.addEventListener('pointerdown',function(e){var b=e.target.closest&&e.target.closest(BT);if(!b)return;var r=b.getBoundingClientRect(),s=Math.max(r.width,r.height)*2,o=d.createElement('span');o.className='mx-rp';o.style.cssText='width:'+s+'px;height:'+s+'px;left:'+(e.clientX-r.left-s/2)+'px;top:'+(e.clientY-r.top-s/2)+'px';b.classList.add('mx-rh');b.appendChild(o);setTimeout(function(){o.remove();if(!b.querySelector('.mx-rp'))b.classList.remove('mx-rh')},650);},{passive:true});
+})();
+</script>
 </body>
 </html>
 
