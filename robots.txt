@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://abdallahhatem63.github.io/bebo-tech/sitemap.xml
+
+Sitemap: https://bebo-tech.vercel.app/sitemap.xml
